@@ -122,6 +122,8 @@ $(full_target): PRIVATE_PROFILING_OPTIONS := \
     -J-agentlib:jprofilerti=port=8849 -J-Xbootclasspath/a:/Applications/jprofiler5/bin/agent.jar
 endif
 
+# Don't build docs on a fast build
+ifneq ($(CM_FAST_BUILD),)
 
 ifneq ($(strip $(LOCAL_DROIDDOC_USE_STANDARD_DOCLET)),true)
 ##
@@ -232,4 +234,5 @@ $(out_zip): $(full_target)
 
 $(call dist-for-goals,docs,$(out_zip))
 
+endif
 endif
