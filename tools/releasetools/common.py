@@ -407,7 +407,19 @@ def SignFile(input_name, output_name, key, password, align=None,
 
   if whole_file:
     cmd.append("-w")
-  cmd.extend([key + ".x509.pem", key + ".pk8",
+
+  if os.environ["SECONDARY_CERTIFICATES"] is not None:
+    seckey = os.environ["SECONDARY_CERTIFICATES"] + "/" + os.path.basename(key)
+    # Secondary key is likely to be a testkey, so support the case where
+    # a releaskey set of files doesn't exist
+    if not os.path.exists(seckey + ".x509.pem"):
+      seckey = re.sub(r'releasekey',r'testkey',seckey)
+
+    cmd.extend([key + ".x509.pem", key + ".pk8",
+              seckey + ".x509.pem", seckey + ".pk8",
+              input_name, sign_name])
+  else:
+    cmd.extend([key + ".x509.pem", key + ".pk8",
               input_name, sign_name])
 
   p = Run(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
