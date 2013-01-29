@@ -364,6 +364,13 @@ endif
 
 # If this is not an absolute certificate, assign it to a generic one.
 ifeq ($(dir $(strip $(LOCAL_CERTIFICATE))),./)
+    ifneq ($(SECONDARY_CERTIFICATES),)
+      ifneq "$(wildcard $(SECONDARY_CERTIFICATES) )" ""
+        $(warning "Dual-signing all packages")
+        $(LOCAL_BUILT_MODULE): SECONDARY_PRIVATE_KEY := "$(dir $(SECONDARY_CERTIFICATES))/$(LOCAL_CERTIFICATE).pk8"
+        $(LOCAL_BUILT_MODULE): SECONDARY_CERTIFICATE := "$(dir $(SECONDARY_CERTIFICATES))/$(LOCAL_CERTIFICATE).x509.pem"
+      endif
+    endif
     LOCAL_CERTIFICATE := $(dir $(DEFAULT_SYSTEM_DEV_CERTIFICATE))$(LOCAL_CERTIFICATE)
 endif
 private_key := $(LOCAL_CERTIFICATE).pk8

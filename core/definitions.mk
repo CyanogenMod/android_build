@@ -1646,7 +1646,7 @@ endef
 define sign-package
 $(hide) mv $@ $@.unsigned
 $(hide) java -jar $(SIGNAPK_JAR) \
-	$(PRIVATE_CERTIFICATE) $(PRIVATE_PRIVATE_KEY) $@.unsigned $@.signed
+	$(PRIVATE_CERTIFICATE) $(PRIVATE_PRIVATE_KEY) $(SECONDARY_CERTIFICATE) $(SECONDARY_PRIVATE_KEY) $@.unsigned $@.signed
 $(hide) mv $@.signed $@
 endef
 
