@@ -217,6 +217,9 @@ $(INSTALLED_BUILD_PROP_TARGET): $(BUILDINFO_SH) $(INTERNAL_BUILD_ID_MAKEFILE) $(
 
 build_desc :=
 
+.PHONY: buildprop
+buildprop: $(INSTALLED_BUILD_PROP_TARGET)
+
 # -----------------------------------------------------------------
 # sdk-build.prop
 #
