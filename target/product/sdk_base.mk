@@ -18,29 +18,29 @@ PRODUCT_PROPERTY_OVERRIDES :=
 
 PRODUCT_PACKAGES := \
 	ApiDemos \
-	CubeLiveWallpapers \
+#	CubeLiveWallpapers \
 	CustomLocale \
 	Development \
 	DevelopmentSettings \
 	Dialer \
-	EmulatorSmokeTests \
+#	EmulatorSmokeTests \
 	Fallback \
 	Gallery \
 	GestureBuilder \
-	LegacyCamera \
+#	LegacyCamera \
 	librs_jni \
 	libwnndict \
 	libWnnEngDic \
 	libWnnJpnDic \
-	LiveWallpapersPicker \
+#	LiveWallpapersPicker \
 	Mms \
 	Music \
-	OpenWnn \
-	Protips \
+#	OpenWnn \
+#	Protips \
 	rild \
 	SdkSetup \
-	SmokeTest \
-	SmokeTestApp \
+#	SmokeTest \
+#	SmokeTestApp \
 	SoftKeyboard \
 	sqlite3 \
 	SystemUI \
@@ -86,14 +86,6 @@ $(call inherit-product-if-exists, external/naver-fonts/fonts.mk)
 $(call inherit-product-if-exists, frameworks/base/data/keyboards/keyboards.mk)
 $(call inherit-product-if-exists, frameworks/webview/chromium/chromium.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core.mk)
-
-# include available languages for TTS in the system image
--include external/svox/pico/lang/PicoLangDeDeInSystem.mk
--include external/svox/pico/lang/PicoLangEnGBInSystem.mk
--include external/svox/pico/lang/PicoLangEnUsInSystem.mk
--include external/svox/pico/lang/PicoLangEsEsInSystem.mk
--include external/svox/pico/lang/PicoLangFrFrInSystem.mk
--include external/svox/pico/lang/PicoLangItItInSystem.mk
 
 # locale + densities. en_US is both first and in alphabetical order to
 # ensure this is the default locale.
