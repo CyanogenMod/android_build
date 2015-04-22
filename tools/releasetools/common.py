@@ -289,6 +289,25 @@ def BuildBootableImage(sourcedir, fs_config_file, info_dict=None):
   assert p1.returncode == 0, "mkbootfs of %s ramdisk failed" % (targetname,)
   assert p2.returncode == 0, "minigzip of %s ramdisk failed" % (targetname,)
 
+  # Deal with MTK images
+  mtk_kernel = tempfile.NamedTemporaryFile()
+  mtk_ramdisk = tempfile.NamedTemporaryFile()
+
+  print "creating MTK kernel file..."
+  mtk_kernel_cmd = ["mkimageMtk", os.path.join(sourcedir, "kernel"), "KERNEL"]
+  p = Run(mtk_kernel_cmd, stdout=mtk_kernel.file.fileno())
+  p.communicate()
+  assert p.returncode == 0, "mkimageMtk of kernel failed"
+
+  print "creating MTK ramdisk image..."
+  if sourcedir.endswith("/RECOVERY"):
+    mtk_ramdisk_cmd = ["mkimageMtk", ramdisk_img.name, "RECOVERY"]
+  else:
+    mtk_ramdisk_cmd = ["mkimageMtk", ramdisk_img.name, "ROOTFS"]
+  p = Run(mtk_ramdisk_cmd, stdout=mtk_ramdisk.file.fileno())
+  p.communicate()
+  assert p.returncode == 0, "mkimageMtk of ramdisk failed"
+
   """check if uboot is requested"""
   fn = os.path.join(sourcedir, "ubootargs")
   if os.access(fn, os.F_OK):
@@ -296,11 +315,11 @@ def BuildBootableImage(sourcedir, fs_config_file, info_dict=None):
     for argument in open(fn).read().rstrip("\n").split(" "):
       cmd.append(argument)
     cmd.append("-d")
-    cmd.append(os.path.join(sourcedir, "kernel")+":"+ramdisk_img.name)
+    cmd.append(mtk_kernel.name+":"+mtk_ramdisk.name)
     cmd.append(img.name)
 
   else:
-    cmd = ["mkbootimg", "--kernel", os.path.join(sourcedir, "kernel")]
+    cmd = ["mkbootimg", "--kernel", mtk_kernel.name]
 
     fn = os.path.join(sourcedir, "dt")
     if os.access(fn, os.F_OK):
@@ -326,7 +345,7 @@ def BuildBootableImage(sourcedir, fs_config_file, info_dict=None):
     if args and args.strip():
       cmd.extend(args.split())
 
-    cmd.extend(["--ramdisk", ramdisk_img.name,
+    cmd.extend(["--ramdisk", mtk_ramdisk.name,
                 "--output", img.name])
 
   p = Run(cmd, stdout=subprocess.PIPE)
@@ -361,6 +380,9 @@ def BuildBootableImage(sourcedir, fs_config_file, info_dict=None):
 
   ramdisk_img.close()
   img.close()
+
+  mtk_kernel.close()
+  mtk_ramdisk.close()
 
   return data
 
