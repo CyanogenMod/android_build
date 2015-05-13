@@ -89,4 +89,14 @@ $(info   CYNGN_TARGET=$(CYNGN_TARGET))
 $(info   CYNGN_FEATURES=$(CYNGN_FEATURES))
 endif
 $(info ============================================)
+$(info ============================================)
+$(info   GCC_VERSION_ROM=$(TARGET_AND_GCC_VERSION))
+ifneq ($(SM_AND_VERSION),)
+$(info   GCC_VERSION_ROM_VARIANT=$(SM_AND_VERSION))
+endif
+$(info   GCC_VERSION_KERNEL=$(TARGET_KERNEL_GCC_VERSION))
+ifneq ($(SM_KERNEL_VERSION),)
+$(info   GCC_VERSION_KERNEL_VARIANT=$(SM_KERNEL_VERSION))
+endif
+$(info ============================================)
 endif
