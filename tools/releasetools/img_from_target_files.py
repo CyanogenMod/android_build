@@ -164,6 +164,9 @@ def main(argv):
         add_img_to_target_files.AddUserdataExtra(output_zip, prefix="")
         banner("AddCache")
         add_img_to_target_files.AddCache(output_zip, prefix="")
+        banner("AddOem")
+        add_img_to_target_files.AddOem(output_zip, prefix="")
+
 
   finally:
     print "cleaning up..."
