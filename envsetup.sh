@@ -13,6 +13,7 @@ Invoke ". build/envsetup.sh" from your shell to add the following functions to y
 - mmp:     Builds all of the modules in the current directory and pushes them to the device.
 - mmmp:    Builds all of the modules in the supplied directories and pushes them to the device.
 - mmma:    Builds all of the modules in the supplied directories, and their dependencies.
+- mmmap:    Builds all of the modules in the supplied directories, and their dependencies, and pushes the package to the device..
 - mms:     Short circuit builder. Quickly re-build the kernel, rootfs, boot and system images
            without deep dependencies. Requires the full build to have run before.
 - cgrep:   Greps on all local C/C++ files.
@@ -2337,6 +2338,7 @@ EOF
 
 alias mmp='dopush mm'
 alias mmmp='dopush mmm'
+alias mmap='dopush mma'
 alias mkap='dopush mka'
 alias cmkap='dopush cmka'
 
