@@ -26,14 +26,10 @@ PRODUCT_PACKAGES := \
     Calendar \
     Camera2 \
     CertInstaller \
-    Email \
-    Exchange2 \
     FusedLocation \
     Gallery2 \
     InputDevices \
     Keyguard \
-    LatinIME \
-    Launcher2 \
     Music \
     OneTimeInitializer \
     PrintSpooler \
