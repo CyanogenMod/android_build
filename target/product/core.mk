@@ -20,8 +20,8 @@
 # core_minimal.mk instead.
 
 PRODUCT_PACKAGES += \
-    BasicDreams \
-    Browser \
+#    BasicDreams \
+#    Browser \
     Calculator \
     Calendar \
     CalendarProvider \
@@ -31,8 +31,8 @@ PRODUCT_PACKAGES += \
     DeskClock \
     DocumentsUI \
     DownloadProviderUi \
-    Email \
-    Exchange2 \
+#    Email \
+#    Exchange2 \
     ExternalStorageProvider \
     FusedLocation \
     InputDevices \
@@ -41,12 +41,12 @@ PRODUCT_PACKAGES += \
     LatinIME \
     Launcher2 \
     ManagedProvisioning \
-    PicoTts \
+#    PicoTts \
     PacProcessor \
     libpac \
     PrintSpooler \
     ProxyHandler \
-    QuickSearchBox \
+#    QuickSearchBox \
     Settings \
     SharedStorageBackup \
     Telecom \
