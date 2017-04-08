@@ -137,7 +137,9 @@ COMMON_RELEASE_CPPFLAGS:= $(COMMON_RELEASE_CFLAGS)
 
 # Force gcc to always output color diagnostics.  Ninja will strip the ANSI
 # color codes if it is not running in a terminal.
-COMMON_GLOBAL_CFLAGS += -fdiagnostics-color
+ifeq ($(TARGET_KERNEL_CROSS_COMPILE_PREFIX), arm-linux-androideabi-)
+	COMMON_GLOBAL_CFLAGS += -fdiagnostics-color
+endif
 
 GLOBAL_CFLAGS_NO_OVERRIDE :=  \
     -Werror=int-to-pointer-cast \
